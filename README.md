@@ -1,0 +1,1 @@
+I'm Jason, I'm learning JavaScript Essential
