@@ -1,18 +1,6 @@
-const priceItem = [12, 24, 36, 60];
+const cart = ["pen", "bag", "ruler", "eraser"];
 
-function checkBudget(priceItem, maxPrice) {
-    const budgetsCheck = [];
-
-    for (let i = 0; i < priceItem.length; i += 1) {
-        if (maxPrice >= priceItem[i]) {
-            budgetsCheck.push(priceItem[i]);
-        }
-    }
-
-    return budgetsCheck;
-}
-
-console.log(checkBudget(priceItem, 16));
-console.log(checkBudget(priceItem, 64));
-console.log(checkBudget(priceItem, 48));
-console.log(checkBudget(priceItem, 32));
+console.log(cart.pop());
+console.log(cart.unshift("notebook"));
+console.log(cart.splice(1, 2));
+console.log(cart);
