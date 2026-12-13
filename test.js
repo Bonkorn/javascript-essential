@@ -1,6 +1,18 @@
-const cart = ["pen", "bag", "ruler", "eraser"];
+function calculateCartTotal(prices) {
+  if (prices === []) {
+    return null;
+  }
 
-console.log(cart.pop());
-console.log(cart.unshift("notebook"));
-console.log(cart.splice(1, 2));
-console.log(cart);
+  let subtotal = 0;
+  for (let index = 0; index < prices.length; index += 1) {
+    subtotal = subtotal + prices[index];
+  }
+
+  if (subtotal >= 50) {
+    return subtotal;
+  }
+
+  return subtotal + 5;
+}
+
+console.log(calculateCartTotal([]))
