@@ -1,18 +1,11 @@
-function calculateCartTotal(prices) {
-  if (prices === []) {
-    return null;
+function countSpecificLetterFrequency(letters, specificLetter) {
+  for (let index = 0; index < letters.length; index += 1) {
+    let count = 0;
+    if (letters[index] === specificLetter) {
+      count = count + 1;
+    }
   }
-
-  let subtotal = 0;
-  for (let index = 0; index < prices.length; index += 1) {
-    subtotal = subtotal + prices[index];
-  }
-
-  if (subtotal >= 50) {
-    return subtotal;
-  }
-
-  return subtotal + 5;
+  return count;
 }
 
-console.log(calculateCartTotal([]))
+console.log(countSpecificLetterFrequency(["a", "b", "a"], "a"));
