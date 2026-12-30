@@ -46,15 +46,67 @@ console.log("*** ANSWER 5 ***");
 const list = document.querySelector("#cart-list");
 const wishlist = ["pen", "bag", "ruler"];
 
-wishlist.forEach(function (name, index) {
-    const line = document.createElement("li");
-    line.textContent = name + " ";
-    const removeButton = document.createElement("button");
-    removeButton.textContent = "Remove";
-    removeButton.addEventListener("click", function () {
-        console.log(wishlist.splice(index, 1)); // DEBUG
-        console.log(wishlist); // DEBUG
+// wishlist.forEach(function (name, index) {
+//     const line = document.createElement("li");
+//     line.textContent = name + " ";
+//     const removeButton = document.createElement("button");
+//     removeButton.textContent = "Remove";
+//     removeButton.addEventListener("click", function () {
+//         console.log("Index: " + index + " Name: " + name); // DEBUG
+//         console.log(wishlist.splice(index, 1)); // DEBUG
+//         console.log(wishlist); // DEBUG
+//     });
+//     line.append(removeButton);
+//     list.append(line);
+//     console.log(wishlist); // DEBUG
+// });
+//////////////////////////////////////////////////////////
+console.log("*** FIX ***");
+// functionWishlist();
+
+// function functionWishlist() {
+//     list.replaceChildren();
+
+//     wishlist.forEach(function (name, index) {
+//         const line = document.createElement("li");
+//         line.textContent = name + " ";
+//         const removeButton = document.createElement("button");
+//         removeButton.textContent = "Remove";
+//         removeButton.addEventListener("click", function () {
+//             wishlist.splice(index, 1);
+//             functionWishlist();
+//             message.textContent = name + " removed.";
+//         });
+//         line.append(removeButton);
+//         list.append(line);
+//     });
+// }
+//////////////////////////////////////////////////////////
+console.log("*** ANSWER 6 ***");
+const cart = ["pen", "bag", "ruler"];
+
+showCart(cart);
+
+function showCart(cart) {
+    list.replaceChildren();
+
+    cart.forEach(function (name, index) {
+        const line = document.createElement("li");
+        line.textContent = name + " ";
+        const removeButton = document.createElement("button");
+        removeButton.textContent = "Remove";
+        removeButton.addEventListener("click", function () {
+            cart.splice(index, 1);
+            showCart(cart);
+            message.textContent = name + " removed.";
+        });
+        line.append(removeButton);
+        list.append(line);
     });
-    line.append(removeButton);
+}
+
+addButton.addEventListener("click", function () {
+    const line = document.createElement("li");
+    line.textContent = nameInput.value + " RM" + priceInput.value;
     list.append(line);
 });
